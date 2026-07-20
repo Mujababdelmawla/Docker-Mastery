@@ -1,0 +1,7 @@
+services:
+  app:
+    build: .
+    ports:
+      - "${PORT}:${PORT}"
+    environment:
+      - GREETING=${GREETING}

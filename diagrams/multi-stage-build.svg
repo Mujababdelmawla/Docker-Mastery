@@ -1,0 +1,49 @@
+<svg viewBox="0 0 980 420" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="980" height="420" fill="#ffffff"/>
+  <text x="490" y="34" text-anchor="middle" font-size="22" font-weight="700" fill="#1e1b4b">Multi-Stage Docker Build</text>
+
+  <!-- Without multistage -->
+  <text x="235" y="65" text-anchor="middle" font-size="14" font-weight="700" fill="#991b1b">Without Multi-Stage (bloated)</text>
+  <rect x="60" y="80" width="350" height="150" rx="10" fill="#fef2f2" stroke="#b91c1c" stroke-width="2"/>
+  <rect x="80" y="95" width="310" height="120" rx="6" fill="#fecaca"/>
+  <text x="235" y="118" text-anchor="middle" font-size="11" font-family="monospace" fill="#7f1d1d">FROM python:3.11-slim</text>
+  <text x="235" y="138" text-anchor="middle" font-size="11" font-family="monospace" fill="#7f1d1d">RUN apt-get install build-essential</text>
+  <text x="235" y="158" text-anchor="middle" font-size="11" font-family="monospace" fill="#7f1d1d">COPY . .   +  compilers,</text>
+  <text x="235" y="178" text-anchor="middle" font-size="11" font-family="monospace" fill="#7f1d1d">build tools &amp; source all stay</text>
+  <text x="235" y="198" text-anchor="middle" font-size="11" font-weight="700" fill="#7f1d1d">Final image: LARGE (900MB+)</text>
+
+  <rect x="60" y="245" width="350" height="55" rx="8" fill="#fecaca"/>
+  <text x="235" y="268" text-anchor="middle" font-size="11" fill="#7f1d1d">Every build tool, cache file, and</text>
+  <text x="235" y="285" text-anchor="middle" font-size="11" fill="#7f1d1d">intermediate artifact ships to production</text>
+
+  <rect x="60" y="315" width="350" height="70" rx="8" fill="#fee2e2" stroke="#fca5a5"/>
+  <text x="235" y="338" text-anchor="middle" font-size="10" fill="#991b1b">Bigger attack surface, slower deploys,</text>
+  <text x="235" y="355" text-anchor="middle" font-size="10" fill="#991b1b">wasted registry storage &amp; bandwidth</text>
+
+  <!-- VS -->
+  <circle cx="490" cy="220" r="30" fill="#1e1b4b"/>
+  <text x="490" y="227" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">VS</text>
+
+  <!-- With multistage -->
+  <text x="745" y="65" text-anchor="middle" font-size="14" font-weight="700" fill="#065f46">With Multi-Stage (lean)</text>
+
+  <rect x="570" y="80" width="350" height="150" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+  <text x="745" y="100" text-anchor="middle" font-size="11" font-weight="700" fill="#065f46">Stage 1: "builder" (thrown away)</text>
+  <rect x="590" y="108" width="310" height="55" rx="6" fill="#a7f3d0"/>
+  <text x="745" y="128" text-anchor="middle" font-size="10" font-family="monospace" fill="#065f46">FROM python:3.11-slim AS builder</text>
+  <text x="745" y="145" text-anchor="middle" font-size="10" font-family="monospace" fill="#065f46">RUN pip install ...   (heavy tools live here)</text>
+
+  <text x="745" y="180" text-anchor="middle" font-size="11" font-weight="700" fill="#065f46">Stage 2: runtime (this ships)</text>
+  <rect x="590" y="188" width="310" height="35" rx="6" fill="#6ee7b7"/>
+  <text x="745" y="209" text-anchor="middle" font-size="10" font-family="monospace" fill="#022c22">FROM python:3.11-alpine</text>
+
+  <rect x="570" y="245" width="350" height="55" rx="8" fill="#a7f3d0"/>
+  <text x="745" y="268" text-anchor="middle" font-size="10" font-family="monospace" fill="#065f46">COPY --from=builder /app /app</text>
+  <text x="745" y="285" text-anchor="middle" font-size="10" fill="#065f46">only the finished app copies over</text>
+
+  <rect x="570" y="315" width="350" height="70" rx="8" fill="#d1fae5" stroke="#6ee7b7"/>
+  <text x="745" y="338" text-anchor="middle" font-size="11" font-weight="700" fill="#065f46">Final image: SMALL (often 10x smaller)</text>
+  <text x="745" y="355" text-anchor="middle" font-size="10" fill="#065f46">Only runtime files ship &#8212; no build tools,</text>
+  <text x="745" y="370" text-anchor="middle" font-size="10" fill="#065f46">no source, no cache = smaller attack surface</text>
+
+</svg>

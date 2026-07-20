@@ -1,0 +1,84 @@
+<svg viewBox="0 0 980 480" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="980" height="480" fill="#ffffff"/>
+  <text x="490" y="34" text-anchor="middle" font-size="22" font-weight="700" fill="#1e1b4b">Docker Networking Modes</text>
+
+  <!-- BRIDGE -->
+  <rect x="30" y="65" width="290" height="380" rx="12" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/>
+  <text x="175" y="95" text-anchor="middle" font-size="15" font-weight="700" fill="#3730a3">Bridge (default)</text>
+
+  <rect x="55" y="115" width="240" height="60" rx="8" fill="#c7d2fe"/>
+  <text x="175" y="135" text-anchor="middle" font-size="11" fill="#312e81">Docker creates a private</text>
+  <text x="175" y="150" text-anchor="middle" font-size="11" fill="#312e81">virtual switch on the host</text>
+  <text x="175" y="165" text-anchor="middle" font-size="11" fill="#312e81">(like a mini router)</text>
+
+  <rect x="65" y="190" width="90" height="70" rx="8" fill="#ffffff" stroke="#4f46e5"/>
+  <text x="110" y="215" text-anchor="middle" font-size="11" font-weight="700" fill="#3730a3">web</text>
+  <text x="110" y="232" text-anchor="middle" font-size="9" fill="#4338ca">nginx</text>
+  <text x="110" y="248" text-anchor="middle" font-size="9" fill="#4338ca">172.x.x.2</text>
+
+  <rect x="195" y="190" width="90" height="70" rx="8" fill="#ffffff" stroke="#4f46e5"/>
+  <text x="240" y="215" text-anchor="middle" font-size="11" font-weight="700" fill="#3730a3">db</text>
+  <text x="240" y="232" text-anchor="middle" font-size="9" fill="#4338ca">postgres</text>
+  <text x="240" y="248" text-anchor="middle" font-size="9" fill="#4338ca">172.x.x.3</text>
+
+  <line x1="155" y1="225" x2="195" y2="225" stroke="#4f46e5" stroke-width="2" marker-end="url(nb1)"/>
+  <text x="175" y="215" text-anchor="middle" font-size="9" fill="#3730a3">by name!</text>
+
+  <rect x="55" y="275" width="240" height="55" rx="8" fill="#ffffff" stroke="#818cf8" stroke-dasharray="4,3"/>
+  <text x="175" y="295" text-anchor="middle" font-size="10" fill="#3730a3">Containers talk to each other</text>
+  <text x="175" y="310" text-anchor="middle" font-size="10" fill="#3730a3">by container name (DNS)</text>
+
+  <rect x="55" y="340" width="240" height="80" rx="8" fill="#c7d2fe"/>
+  <text x="175" y="360" text-anchor="middle" font-size="10" font-weight="700" fill="#312e81">Port mapping IS needed</text>
+  <text x="175" y="376" text-anchor="middle" font-size="10" fill="#312e81">for outside access:</text>
+  <text x="175" y="393" text-anchor="middle" font-size="10" font-family="monospace" fill="#312e81">-p host:container</text>
+  <text x="175" y="410" text-anchor="middle" font-size="9" fill="#4338ca">Best for: most multi-container apps</text>
+
+  <!-- HOST -->
+  <rect x="345" y="65" width="290" height="380" rx="12" fill="#ecfeff" stroke="#0891b2" stroke-width="2"/>
+  <text x="490" y="95" text-anchor="middle" font-size="15" font-weight="700" fill="#155e75">Host</text>
+
+  <rect x="370" y="115" width="240" height="60" rx="8" fill="#a5f3fc"/>
+  <text x="490" y="135" text-anchor="middle" font-size="11" fill="#164e63">Container shares the</text>
+  <text x="490" y="150" text-anchor="middle" font-size="11" fill="#164e63">host machine's own</text>
+  <text x="490" y="165" text-anchor="middle" font-size="11" fill="#164e63">network stack directly</text>
+
+  <rect x="405" y="190" width="170" height="70" rx="8" fill="#ffffff" stroke="#0891b2"/>
+  <text x="490" y="220" text-anchor="middle" font-size="11" font-weight="700" fill="#155e75">nginx container</text>
+  <text x="490" y="238" text-anchor="middle" font-size="9" fill="#0e7490">uses host's IP directly</text>
+  <text x="490" y="252" text-anchor="middle" font-size="9" fill="#0e7490">no separate network</text>
+
+  <rect x="370" y="275" width="240" height="55" rx="8" fill="#ffffff" stroke="#67e8f9" stroke-dasharray="4,3"/>
+  <text x="490" y="295" text-anchor="middle" font-size="10" fill="#155e75">Two containers CANNOT use</text>
+  <text x="490" y="310" text-anchor="middle" font-size="10" fill="#155e75">the same port in host mode</text>
+
+  <rect x="370" y="340" width="240" height="80" rx="8" fill="#a5f3fc"/>
+  <text x="490" y="360" text-anchor="middle" font-size="10" font-weight="700" fill="#164e63">NO port mapping needed</text>
+  <text x="490" y="378" text-anchor="middle" font-size="10" fill="#164e63">app listens directly on</text>
+  <text x="490" y="393" text-anchor="middle" font-size="10" fill="#164e63">host interfaces</text>
+  <text x="490" y="410" text-anchor="middle" font-size="9" fill="#0e7490">Best for: monitoring agents, high perf</text>
+
+  <!-- NONE -->
+  <rect x="660" y="65" width="290" height="380" rx="12" fill="#fef2f2" stroke="#b91c1c" stroke-width="2"/>
+  <text x="805" y="95" text-anchor="middle" font-size="15" font-weight="700" fill="#991b1b">None</text>
+
+  <rect x="685" y="115" width="240" height="60" rx="8" fill="#fecaca"/>
+  <text x="805" y="135" text-anchor="middle" font-size="11" fill="#7f1d1d">Container gets NO network</text>
+  <text x="805" y="150" text-anchor="middle" font-size="11" fill="#7f1d1d">interface at all &#8212;</text>
+  <text x="805" y="165" text-anchor="middle" font-size="11" fill="#7f1d1d">total isolation</text>
+
+  <rect x="740" y="190" width="130" height="70" rx="8" fill="#ffffff" stroke="#b91c1c"/>
+  <text x="805" y="220" text-anchor="middle" font-size="11" font-weight="700" fill="#991b1b">alpine</text>
+  <text x="805" y="238" text-anchor="middle" font-size="9" fill="#b91c1c">no eth0</text>
+  <text x="805" y="252" text-anchor="middle" font-size="9" fill="#b91c1c">only loopback</text>
+
+  <rect x="685" y="275" width="240" height="55" rx="8" fill="#ffffff" stroke="#fca5a5" stroke-dasharray="4,3"/>
+  <text x="805" y="295" text-anchor="middle" font-size="10" fill="#991b1b">Can't even ping another</text>
+  <text x="805" y="310" text-anchor="middle" font-size="10" fill="#991b1b">container or the internet</text>
+
+  <rect x="685" y="340" width="240" height="80" rx="8" fill="#fecaca"/>
+  <text x="805" y="360" text-anchor="middle" font-size="10" font-weight="700" fill="#7f1d1d">Port mapping is meaningless</text>
+  <text x="805" y="378" text-anchor="middle" font-size="10" fill="#7f1d1d">(nothing can reach it)</text>
+  <text x="805" y="410" text-anchor="middle" font-size="9" fill="#b91c1c">Best for: security testing/sandboxing</text>
+
+</svg>
